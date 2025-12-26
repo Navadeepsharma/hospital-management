@@ -1,0 +1,37 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    
+  }
+#main, #canvas {  
+  
+  height:1101px;
+}
+#content{
+  padding:4px;
+  margin:4px;
+}
+
+#canvas{
+  border: 2px solid black;
+    width: 70%;
+    height:1100px;
+    margin: auto;
+
+}
+#form-body{
+  border: 1px solid grey;
+  width: 300px;
+  height: 460px;
+  margin: auto;
+  margin-top: 160px;
+  border-radius: 5px;
+  padding: 10px;
+}
+.headings{
+  margin: 4px;
+  margin-top: 10px;
+}
+#table{
+  margin-top: 4px;
+}

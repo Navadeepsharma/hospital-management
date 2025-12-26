@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Doctor Availability</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+
+</head>
+
+<body>
+    <div id="main">
+        <div id="canvas">
+            <nav class="navbar navbar-light bg-light">
+                <div class="container-fluid">
+                    <span class="navbar-brand mb-0 h1">{{doc.user.fullname}}</span>
+                    <a class="btn  btn-outline-secondary" href="{{back}}">Go Back</a>
+                    <a class="btn  btn-outline-secondary" href="/login">Logout</a>
+                </div>
+            </nav>
+            <div id="content">
+                <p><b>Qualification: </b>{{doc.qualification}}<br><b>Experience: </b>{{doc.experience}} years</p>
+                <div id="table">
+                    <table class="table border text-center">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Morning</th>
+                                <th>Evening</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in records %}
+                            <tr>
+                                <th>{{record.date}}</th>
+                                <td>{{ "available" if record.morning_available else "not available" }}</td>
+                                <td>{{ "available" if record.evening_available else "not available" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if type == "patient" %}
+                <div class="text-end my-4">
+                    <a href="/patient/{{patient_id}}/docdetails/{{doc.user_id}}/book" class="btn btn-outline-primary">Book an appointment</a>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
